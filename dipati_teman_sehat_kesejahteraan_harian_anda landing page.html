@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dipati — Teman Sehat & Kesejahteraan Harian Anda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dipati: {
+                            emerald: '#24D182',
+                            emeraldLight: '#27D382',
+                            mint: '#BDFCE0',
+                            mintSoft: '#C2FDE3',
+                            sage: '#519481',
+                            sageDark: '#447F6E',
+                            tealCircle: '#19A7A5',
+                            purple: '#6D17D6',
+                            purpleHover: '#5B11B8',
+                            forest: '#24853F',
+                            forestDark: '#1B6830',
+                            infoGreen: '#46B36B'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(25, 167, 165, 0.15)',
+                        'card': '0 12px 32px -4px rgba(17, 24, 39, 0.08)',
+                        'phone': '0 25px 50px -12px rgba(15, 23, 42, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi lembut & scrollbar */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        /* Warna placeholder untuk input hijau tua */
+        .forest-input::placeholder {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .forest-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(36, 209, 130, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dipati-mintSoft text-slate-900 font-sans antialiased selection:bg-dipati-purple selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-dipati-sage/95 backdrop-blur-md border-b border-white/15 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 bg-white rounded-2xl p-1.5 shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <!-- Custom Dipati Heart + Human Silhouette + Yellow Medical Cross SVG -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Yellow Medical Plus Sign at Top -->
+                            <rect x="47" y="4" width="6" height="16" rx="2" fill="#FACC15"/>
+                            <rect x="42" y="9" width="16" height="6" rx="2" fill="#FACC15"/>
+                            <!-- Left Half of Heart (Blue) -->
+                            <path d="M50 88C50 88 14 63 14 38C14 25.5 23.5 17 34.5 17C41.5 17 47.5 21 50 26.5V88Z" fill="#2554C7"/>
+                            <!-- Right Half of Heart (Green) -->
+                            <path d="M50 88C50 88 86 63 86 38C86 25.5 76.5 17 65.5 17C58.5 17 52.5 21 50 26.5V88Z" fill="#299E49"/>
+                            <!-- Stylized Human Silhouette Inside (Mint/White Accent) -->
+                            <circle cx="47" cy="34" r="6.5" fill="#7BF1A8"/>
+                            <path d="M31 43C38 47 45 47 50 43C55 39 62 34 66 28C63 39 56 48 52 54L56 76L48 63L39 76L43 54C39 50 34 46 31 43Z" fill="#7BF1A8"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-white leading-none">dipati</span>
+                        <span class="text-[11px] font-medium text-dipati-mint tracking-wider uppercase mt-0.5">Kesehatan Terpadu</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-white/90">
+                    <a href="#beranda" class="hover:text-dipati-mint transition-colors">Beranda</a>
+                    <a href="#fitur" class="hover:text-dipati-mint transition-colors">Fitur Utama</a>
+                    <a href="#kalkulator-bmr" class="hover:text-dipati-mint transition-colors">Kalkulator BMR</a>
+                    <a href="#unduh" class="hover:text-dipati-mint transition-colors">Buka PWA</a>
+                </nav>
+
+                <!-- Auth & Action Buttons -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <span id="userStatusBadge" class="hidden items-center gap-1.5 bg-white/15 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20">
+                        <span class="w-2 h-2 rounded-full bg-dipati-emerald animate-pulse"></span>
+                        <span id="userStatusText">Mode Tamu</span>
+                    </span>
+                    <button onclick="openAuthModal()" class="bg-dipati-purple hover:bg-dipati-purpleHover text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95">
+                        Masuk / Daftar
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dipati-sageDark border-t border-white/15 px-4 pt-3 pb-5 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-white font-semibold hover:bg-white/10">Beranda</a>
+            <a href="#fitur" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-white font-semibold hover:bg-white/10">Fitur Utama</a>
+            <a href="#kalkulator-bmr" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-white font-semibold hover:bg-white/10">Kalkulator BMR</a>
+            <a href="#unduh" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-white font-semibold hover:bg-white/10">Buka PWA</a>
+            <div class="pt-2">
+                <button onclick="toggleMobileMenu(); openAuthModal();" class="w-full bg-dipati-purple hover:bg-dipati-purpleHover text-white font-semibold py-3 rounded-full shadow-md">
+                    Masuk / Daftar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-dipati-emerald via-dipati-emeraldLight to-[#1EC376] pt-12 pb-20 lg:pt-16 lg:pb-24">
+        <!-- Decorative Background Shapes -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-24 w-96 h-96 bg-dipati-sage/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Brand Value Proposition -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-dipati-forest"></span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 tracking-wide">Aplikasi Kesehatan & Kesejahteraan Berbasis PWA</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-slate-900/80 font-bold text-lg sm:text-xl">Selamat datang di Dipati!</p>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-slate-950 leading-[1.12] tracking-tight">
+                            Teman Sehat & <span class="text-white drop-shadow-sm">Kesejahteraan</span> Harian Anda
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-900/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Kelola jadwal minum obat, pantau kebutuhan nutrisi & kalori harian dengan kalkulator BMR, temukan fasilitas kesehatan terdekat, hingga akses edukasi & komunitas ramah disabilitas dalam satu aplikasi ringan.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#unduh" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-dipati-purple hover:bg-dipati-purpleHover text-white font-bold text-base px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            Buka Aplikasi PWA Dipati
+                        </a>
+                        <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-dipati-mintSoft text-slate-900 font-bold text-base px-7 py-4 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95">
+                            <span>Jelajahi 9 Fitur Utama</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust / Platform Highlights -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-semibold text-slate-900/85">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-dipati-forest font-bold">✓</span>
+                            <span>9 Modul Kesehatan</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-dipati-forest font-bold">✓</span>
+                            <span>Dukungan Mode Tamu</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-dipati-forest font-bold">✓</span>
+                            <span>Ramah Disabilitas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Mobile App Preview Mockup -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[330px] bg-slate-900 rounded-[42px] p-3 shadow-phone border-4 border-slate-800 animate-float">
+                        <!-- Phone Screen -->
+                        <div class="bg-dipati-mintSoft rounded-[32px] overflow-hidden flex flex-col">
+                            <!-- Status Bar -->
+                            <div class="bg-dipati-sageDark text-white text-[11px] px-5 py-1.5 flex items-center justify-between font-medium">
+                                <span>10:53</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span>PWA</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <!-- App Top Header -->
+                            <div class="bg-dipati-sage px-5 py-4 flex items-center gap-3.5">
+                                <div class="w-16 h-16 rounded-full bg-[#E8E2FF] border-2 border-white/60 flex items-center justify-center shrink-0 shadow-inner">
+                                    <!-- Mini Dipati Logo Inside Avatar -->
+                                    <svg viewBox="0 0 100 100" class="w-10 h-10" fill="none">
+                                        <rect x="47" y="4" width="6" height="16" rx="2" fill="#FACC15"/>
+                                        <rect x="42" y="9" width="16" height="6" rx="2" fill="#FACC15"/>
+                                        <path d="M50 88C50 88 14 63 14 38C14 25.5 23.5 17 34.5 17C41.5 17 47.5 21 50 26.5V88Z" fill="#2554C7"/>
+                                        <path d="M50 88C50 88 86 63 86 38C86 25.5 76.5 17 65.5 17C58.5 17 52.5 21 50 26.5V88Z" fill="#299E49"/>
+                                        <circle cx="47" cy="34" r="6.5" fill="#7BF1A8"/>
+                                        <path d="M31 43C38 47 45 47 50 43C55 39 62 34 66 28C63 39 56 48 52 54L56 76L48 63L39 76L43 54C39 50 34 46 31 43Z" fill="#7BF1A8"/>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col items-start">
+                                    <span class="font-display font-extrabold text-xl text-white leading-tight">Dipati</span>
+                                    <span class="text-xs font-medium text-dipati-mint mt-0.5">Kesehatan Terpadu</span>
+                                </div>
+                            </div>
+
+                            <!-- 3x3 Feature Grid Preview inside Phone -->
+                            <div class="p-4 grid grid-cols-3 gap-3 text-center">
+                                <button onclick="selectFeature('faskes')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-faskes" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">🏥</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Faskes</span>
+                                </button>
+                                <button onclick="selectFeature('pendidikan')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-pendidikan" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">🏫</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Pendidikan</span>
+                                </button>
+                                <button onclick="selectFeature('motivasi')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-motivasi" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">💡</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Motivasi</span>
+                                </button>
+                                <button onclick="selectFeature('komunitas')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-komunitas" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">🤝</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Komunitas</span>
+                                </button>
+                                <button onclick="selectFeature('nutrisi')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-nutrisi" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm ring-4 ring-dipati-purple group-hover:scale-105 transition">
+                                        <span class="text-2xl">🥗</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-dipati-purple">Nutrisi</span>
+                                </button>
+                                <button onclick="selectFeature('obat')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-obat" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">💊</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Obat</span>
+                                </button>
+                                <button onclick="selectFeature('disabilitas')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-disabilitas" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">♿</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Disabilitas</span>
+                                </button>
+                                <button onclick="selectFeature('senam')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-senam" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">🧘</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Senam</span>
+                                </button>
+                                <button onclick="selectFeature('catatan')" class="group flex flex-col items-center gap-1 focus:outline-none">
+                                    <div id="phone-icon-catatan" class="phone-icon-circle w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                                        <span class="text-2xl">📝</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-900">Catatan</span>
+                                </button>
+                            </div>
+
+                            <!-- Active Module Mini Bar -->
+                            <div class="mx-4 mb-3 bg-white/90 rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs border border-dipati-tealCircle/20">
+                                <div class="flex items-center gap-2 truncate">
+                                    <span class="text-dipati-purple font-bold">✨</span>
+                                    <span id="phoneFeaturePreview" class="font-semibold text-slate-800 truncate">Aktif: Nutrisi & Kalkulator BMR</span>
+                                </div>
+                                <a href="#fitur" class="text-dipati-purple font-bold shrink-0 ml-2 hover:underline">Detail</a>
+                            </div>
+
+                            <!-- Bottom Navigation Bar -->
+                            <div class="bg-slate-950 py-2 flex items-center justify-around text-slate-400">
+                                <span class="text-xs">◀</span>
+                                <span class="w-3 h-3 rounded-full bg-slate-400 inline-block"></span>
+                                <span class="w-3 h-3 rounded-xs bg-slate-400 inline-block"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9-FEATURE GRID SECTION ==================== -->
+    <section id="fitur" class="py-20 bg-dipati-mintSoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="inline-block bg-dipati-tealCircle/15 text-dipati-sageDark font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+                    Ekosistem Kesehatan Lengkap
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950">
+                    Fitur Lengkap Dipati
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg">
+                    Klik salah satu dari 9 menu utama di bawah ini untuk melihat penjelasan detail bagaimana Dipati mendampingi kesehatan dan aktivitas harian Anda.
+                </p>
+            </div>
+
+            <!-- Highlighted Active Feature Banner -->
+            <div id="activeFeatureDetailBox" class="mb-10 bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-dipati-purple/25 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+                    <div id="detailEmoji" class="w-16 h-16 rounded-2xl bg-dipati-tealCircle/15 flex items-center justify-center text-4xl shrink-0">
+                        🥗
+                    </div>
+                    <div class="space-y-1">
+                        <span id="detailTag" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dipati-purple/10 text-dipati-purple">
+                            Modul Terpilih • Nutrisi
+                        </span>
+                        <h3 id="detailTitle" class="font-display font-extrabold text-xl sm:text-2xl text-slate-950">
+                            Pantauan Nutrisi & Kalkulator BMR
+                        </h3>
+                        <p id="detailDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Hitung kebutuhan kalori basal (BMR) harian, atur porsi makan sehat dengan panduan Isi Piringku, dan pantau asupan gizi harian sesuai kondisi kesehatan Anda.
+                        </p>
+                    </div>
+                </div>
+                <a id="detailPwaLink" href="https://sites.google.com/student.unud.ac.id/dipatipwa-aplikasikesehatannut/full-page-embed" target="_blank" rel="noopener" class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-dipati-purple hover:bg-dipati-purpleHover text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-md transition active:scale-95">
+                    <span>Coba di PWA Dipati</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- 9 Cards Grid -->
+            <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards dirender via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE KALKULATOR BMR & NUTRISI SECTION ==================== -->
+    <section id="kalkulator-bmr" class="py-20 bg-white/70 border-y border-dipati-tealCircle/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header styled with Deep Sage Teal Bar -->
+            <div class="bg-dipati-sage rounded-t-3xl px-6 py-5 flex items-center justify-between text-white shadow-md">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center font-bold text-lg">
+                        🥗
+                    </div>
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">Nutrisi & Kalkulator BMR</h2>
+                        <p class="text-xs sm:text-sm text-dipati-mint">Hitung kebutuhan kalori basal (Basal Metabolic Rate) harian Anda</p>
+                    </div>
+                </div>
+                <span class="hidden sm:inline-block bg-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+                    Pratinjau Interaktif
+                </span>
+            </div>
+
+            <!-- Main Nutrisi Card Body -->
+            <div class="bg-dipati-mintSoft rounded-b-3xl p-6 sm:p-10 shadow-card border border-t-0 border-dipati-tealCircle/20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Column: Isi Piringku Illustration + Info Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Custom SVG Healthy Plate ("Isi Piringku") -->
+                        <div class="bg-white/85 rounded-3xl p-6 shadow-soft flex flex-col items-center justify-center border border-white">
+                            <svg viewBox="0 0 360 220" class="w-full max-w-[320px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Left Wooden Spoon -->
+                                <ellipse cx="32" cy="62" rx="20" ry="30" fill="#8B5A2B"/>
+                                <ellipse cx="28" cy="56" rx="8" ry="14" fill="#A6713E" opacity="0.5"/>
+                                <path d="M26 90 L38 90 L42 205 L24 205 Z" fill="#8B5A2B"/>
+
+                                <!-- Center Plate Outer Rim -->
+                                <circle cx="180" cy="112" r="98" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4"/>
+                                
+                                <!-- Top-Left Quadrant: Vegetables (Green) -->
+                                <path d="M175 107 L175 24 A83 83 0 0 0 92 107 Z" fill="#87C983"/>
+                                <circle cx="132" cy="56" r="11" fill="#15803D"/>
+                                <circle cx="144" cy="52" r="12" fill="#166534"/>
+                                <circle cx="154" cy="60" r="10" fill="#15803D"/>
+                                <path d="M138 64 L148 64 L145 78 L139 78 Z" fill="#DCFCE7"/>
+                                <rect x="122" y="82" width="52" height="18" rx="9" transform="rotate(-35 122 82)" fill="#15803D"/>
+
+                                <!-- Bottom-Left Quadrant: Fruits (Soft Pink) -->
+                                <path d="M175 117 L94 117 A83 83 0 0 0 175 194 Z" fill="#F8CBD5"/>
+                                <circle cx="132" cy="144" r="6" fill="#BE123C"/>
+                                <circle cx="143" cy="144" r="6" fill="#BE123C"/>
+                                <circle cx="127" cy="154" r="6" fill="#E11D48"/>
+                                <circle cx="138" cy="154" r="6" fill="#BE123C"/>
+                                <circle cx="148" cy="154" r="6" fill="#E11D48"/>
+                                <circle cx="133" cy="164" r="6" fill="#BE123C"/>
+                                <circle cx="143" cy="164" r="6" fill="#BE123C"/>
+                                <path d="M158 168 C158 152 168 144 170 156 C172 168 174 176 164 176 C156 176 158 172 158 168 Z" fill="#E11D48"/>
+
+                                <!-- Top-Right Quadrant: Carbs / Staples (Warm Yellow) -->
+                                <path d="M185 107 L268 107 A83 83 0 0 0 185 24 Z" fill="#F6DF92"/>
+                                <rect x="194" y="42" width="34" height="34" rx="8" fill="#FFFFFF" stroke="#92400E" stroke-width="2.5"/>
+                                <ellipse cx="238" cy="70" rx="11" ry="22" transform="rotate(20 238 70)" fill="#FACC15" stroke="#78350F" stroke-width="2"/>
+                                <path d="M224 68 Q228 92 238 96 Q248 92 252 68 Q242 84 238 86 Q234 84 224 68 Z" fill="#78350F"/>
+
+                                <!-- Bottom-Right Quadrant: Protein (Warm Orange) -->
+                                <path d="M185 117 L185 194 A83 83 0 0 0 266 117 Z" fill="#F8AD42"/>
+                                <path d="M196 136 Q220 120 246 142 L258 134 L253 152 L244 148 Q218 156 196 136 Z" fill="#EA580C"/>
+                                <circle cx="205" cy="136" r="2" fill="#FFFFFF"/>
+                                <ellipse cx="212" cy="174" rx="22" ry="14" fill="#FFFFFF"/>
+                                <circle cx="212" cy="173" r="8" fill="#F97316"/>
+
+                                <!-- Right Wooden Fork -->
+                                <path d="M312 36 L312 74 Q312 90 326 90 Q340 90 340 74 L340 36 L333 36 L333 66 L329 66 L329 36 L323 36 L323 66 L319 66 L319 36 Z" fill="#8B5A2B"/>
+                                <path d="M321 88 L331 88 L328 205 L316 205 Z" fill="#8B5A2B"/>
+                            </svg>
+                            <span class="text-xs font-bold text-slate-600 mt-1">Panduan Gizi Seimbang — Isi Piringku</span>
+                        </div>
+
+                        <!-- Green Info Banner -->
+                        <div class="bg-dipati-infoGreen text-white rounded-3xl p-6 shadow-md leading-relaxed font-semibold text-base">
+                            Pelajari lebih lanjut tentang kebutuhan nutrisi harian Anda dan cara menghitung kalori dengan kalkulator BMR di samping ini.
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive BMR Form -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2.5">
+                                1. Pilih Jenis Kelamin
+                            </label>
+                            <!-- PEREMPUAN / LAKI-LAKI Toggle Buttons -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <button type="button" id="btnPerempuan" onclick="setGender('female')" class="h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-dipati-purple text-white ring-4 ring-dipati-purple/25">
+                                    <span>PEREMPUAN</span>
+                                    <span id="subPerempuan" class="text-[11px] font-medium opacity-90">Terpilih</span>
+                                </button>
+                                <button type="button" id="btnLaki" onclick="setGender('male')" class="h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-[#C6DDD0] text-slate-700 hover:bg-[#B7D4C4]">
+                                    <span>LAKI-LAKI</span>
+                                    <span id="subLaki" class="text-[11px] font-medium opacity-75">Klik untuk pilih</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dark Forest Green Inputs -->
+                        <div class="space-y-3.5">
+                            <div>
+                                <label for="inputUsia" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">2. Masukkan Data Tubuh</label>
+                                <input id="inputUsia" type="number" min="5" max="120" placeholder="Usia (tahun) — contoh: 28"
+                                       class="forest-input w-full bg-dipati-forest text-white font-semibold px-5 py-4 rounded-2xl shadow-sm transition">
+                            </div>
+                            <div>
+                                <input id="inputBerat" type="number" min="20" max="300" placeholder="Berat badan (kg) — contoh: 58"
+                                       class="forest-input w-full bg-dipati-forest text-white font-semibold px-5 py-4 rounded-2xl shadow-sm transition">
+                            </div>
+                            <div>
+                                <input id="inputTinggi" type="number" min="80" max="250" placeholder="Tinggi badan (cm) — contoh: 162"
+                                       class="forest-input w-full bg-dipati-forest text-white font-semibold px-5 py-4 rounded-2xl shadow-sm transition">
+                            </div>
+                            <div>
+                                <label for="selectAktivitas" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">3. Tingkat Aktivitas Harian</label>
+                                <select id="selectAktivitas" class="w-full bg-dipati-forest text-white font-semibold px-5 py-4 rounded-2xl shadow-sm focus:outline-none">
+                                    <option value="1.2">Jarang Olahraga / Aktivitas Ringan (x1.2)</option>
+                                    <option value="1.375" selected>Olahraga Ringan 1–3 hari/minggu (x1.375)</option>
+                                    <option value="1.55">Olahraga Sedang 3–5 hari/minggu (x1.55)</option>
+                                    <option value="1.725">Aktif / Olahraga Berat 6–7 hari/minggu (x1.725)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="button" onclick="hitungBMR()" class="w-full bg-dipati-purple hover:bg-dipati-purpleHover text-white font-display font-extrabold text-base sm:text-lg py-4 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-98">
+                            Hitung Kebutuhan Kalori & BMR
+                        </button>
+
+                        <!-- Result Box -->
+                        <div id="bmrResultCard" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-dipati-emerald space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Angka Metabolisme Basal (BMR)</span>
+                                    <div class="font-display font-extrabold text-3xl text-dipati-forest">
+                                        <span id="bmrValue">0</span> <span class="text-base font-bold text-slate-600">kkal / hari</span>
+                                    </div>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Kebutuhan Kalori (TDEE)</span>
+                                    <div class="font-display font-extrabold text-2xl text-dipati-purple">
+                                        <span id="tdeeValue">0</span> <span class="text-sm font-bold text-slate-600">kkal / hari</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p id="bmrAdvice" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PWA REDIRECT & UNDUH SECTION ==================== -->
+    <section id="unduh" class="py-20 bg-dipati-mintSoft">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-dipati-sageDark rounded-[36px] p-8 sm:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 text-center lg:text-left max-w-xl">
+                    <span class="inline-block bg-dipati-emerald/20 text-dipati-mint border border-dipati-emerald/30 text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full">
+                        Progressive Web App (PWA)
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Akses Langsung Aplikasi Dipati di Perangkat Anda
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Gunakan seluruh 9 modul kesehatan Dipati secara instan melalui browser atau tambahkan ke layar utama ponsel Anda tanpa perlu mengunduh file berukuran besar.
+                    </p>
+                    <div class="pt-1 flex flex-col sm:flex-row items-center gap-2 text-xs text-dipati-mint">
+                        <span class="font-bold">Tautan Aplikasi PWA:</span>
+                        <input id="pwaUrlCustomInput" type="url" value="https://sites.google.com/student.unud.ac.id/dipatipwa-aplikasikesehatannut/full-page-embed" onchange="updatePwaDestination(this.value)"
+                               class="bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 text-white text-xs w-full sm:w-64 focus:outline-none focus:border-dipati-emerald"
+                               title="Ubah tautan redirect PWA Anda di sini">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-3.5 w-full sm:w-auto shrink-0">
+                    <a id="mainPwaRedirectBtn" href="https://sites.google.com/student.unud.ac.id/dipatipwa-aplikasikesehatannut/full-page-embed" target="_blank" rel="noopener"
+                       class="inline-flex items-center justify-center gap-2.5 bg-dipati-purple hover:bg-dipati-purpleHover text-white font-bold text-base px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95">
+                        <span>Luncurkan Aplikasi PWA</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                    <button onclick="copyPwaLink()" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full border border-white/20 transition">
+                        <span>Salin Tautan PWA</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 text-white font-display font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-dipati-emerald"></span>
+                <span>Dipati — Kesehatan Terpadu</span>
+            </div>
+            <p class="text-center sm:text-right">© 2026 Dipati. Teman Sehat & Kesejahteraan Harian Anda.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL MASUK / DAFTAR ==================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-xl text-slate-900">Masuk ke Dipati</h3>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+            </div>
+            <p class="text-sm text-slate-600">Masuk dengan akun Anda atau lanjutkan menggunakan Mode Tamu untuk mencoba fitur Dipati.</p>
+            <div class="space-y-3">
+                <input id="authNameInput" type="text" placeholder="Nama Lengkap Anda" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-dipati-purple">
+                <button onclick="submitAuth(false)" class="w-full bg-dipati-purple hover:bg-dipati-purpleHover text-white font-bold py-3.5 rounded-full shadow-md transition">
+                    Masuk & Sinkronkan Profil
+                </button>
+                <button onclick="submitAuth(true)" class="w-full bg-dipati-mintSoft hover:bg-dipati-mint text-dipati-sageDark font-bold py-3 rounded-full transition">
+                    Lanjutkan sebagai Mode Tamu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl border border-white/10"></div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        const DIPATI_FEATURES = [
+            {
+                id: 'faskes',
+                name: 'Faskes',
+                emoji: '🏥',
+                title: 'Direktori Fasilitas Kesehatan (Faskes)',
+                desc: 'Temukan puskesmas, klinik, apotek, dan rumah sakit terdekat lengkap dengan jadwal layanan, kontak darurat, serta informasi aksesibilitas.'
+            },
+            {
+                id: 'pendidikan',
+                name: 'Pendidikan',
+                emoji: '🏫',
+                title: 'Edukasi & Literasi Kesehatan',
+                desc: 'Akses artikel medis terpercaya, panduan pencegahan penyakit, serta materi edukasi kesehatan keluarga yang mudah dipahami.'
+            },
+            {
+                id: 'motivasi',
+                name: 'Motivasi',
+                emoji: '💡',
+                title: 'Motivasi & Afirmasi Sehat Harian',
+                desc: 'Dapatkan kutipan penyemangat, tips menjaga kesehatan mental, dan pengingat positif setiap pagi untuk mendukung proses pemulihan.'
+            },
+            {
+                id: 'komunitas',
+                name: 'Komunitas',
+                emoji: '🤝',
+                title: 'Komunitas Saling Dukung',
+                desc: 'Ruang diskusi aman dan suportif bagi pasien, penyintas, dan pendamping keluarga untuk berbagi pengalaman serta informasi bermanfaat.'
+            },
+            {
+                id: 'nutrisi',
+                name: 'Nutrisi',
+                emoji: '🥗',
+                title: 'Pantauan Nutrisi & Kalkulator BMR',
+                desc: 'Hitung kebutuhan kalori basal (BMR) harian, atur porsi makan sehat dengan panduan Isi Piringku, dan pantau asupan gizi harian Anda.'
+            },
+            {
+                id: 'obat',
+                name: 'Obat',
+                emoji: '💊',
+                title: 'Pengingat Jadwal Minum Obat',
+                desc: 'Alarm cerdas tepat waktu untuk setiap dosis obat pagi, siang, dan malam lengkap dengan catatan riwayat konsumsi obat.'
+            },
+            {
+                id: 'disabilitas',
+                name: 'Disabilitas',
+                emoji: '♿',
+                title: 'Layanan & Aksesibilitas Disabilitas',
+                desc: 'Informasi fasilitas publik dan layanan medis ramah disabilitas, panduan alat bantu, serta dukungan inklusivitas harian.'
+            },
+            {
+                id: 'senam',
+                name: 'Senam',
+                emoji: '🧘',
+                title: 'Panduan Senam & Kebugaran Ringan',
+                desc: 'Gerakan senam sehat, peregangan, dan latihan pernapasan terpandu yang aman dilakukan di rumah setiap hari.'
+            },
+            {
+                id: 'catatan',
+                name: 'Catatan',
+                emoji: '📝',
+                title: 'Catatan Kesehatan & Keluhan Harian',
+                desc: 'Simpan catatan tekanan darah, gula darah, gejala harian, maupun pertanyaan untuk dokter saat jadwal kontrol berikutnya.'
+            }
+        ];
+
+        let selectedGender = 'female';
+        let activeFeatureId = 'nutrisi';
+
+        // Render 9 Kartu Fitur saat halaman dimuat
+        function renderFeatureCards() {
+            const grid = document.getElementById('featuresGrid');
+            if (!grid) return;
+
+            grid.innerHTML = DIPATI_FEATURES.map(feat => {
+                const isActive = feat.id === activeFeatureId;
+                return `
+                    <div onclick="selectFeature('${feat.id}')"
+                         class="cursor-pointer rounded-3xl p-6 transition-all duration-200 flex flex-col justify-between ${
+                             isActive
+                             ? 'bg-white ring-4 ring-dipati-purple shadow-card -translate-y-1'
+                             : 'bg-white/90 hover:bg-white shadow-soft hover:-translate-y-1 border border-white'
+                         }">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 rounded-full bg-dipati-tealCircle flex items-center justify-center text-2xl shadow-sm">
+                                    <span>${feat.emoji}</span>
+                                </div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${
+                                    isActive ? 'bg-dipati-purple text-white' : 'bg-dipati-mintSoft text-dipati-sageDark'
+                                }">
+                                    ${feat.name}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-lg text-slate-900 mb-2">${feat.title}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${feat.desc}</p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold ${isActive ? 'text-dipati-purple' : 'text-dipati-tealCircle'}">
+                            <span>${isActive ? 'Sedang Ditampilkan' : 'Klik untuk pilih modul'}</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectFeature(featureId) {
+            const feat = DIPATI_FEATURES.find(f => f.id === featureId);
+            if (!feat) return;
+            activeFeatureId = featureId;
+
+            // Update panel detail di atas grid
+            document.getElementById('detailEmoji').textContent = feat.emoji;
+            document.getElementById('detailTag').textContent = `Modul Terpilih • ${feat.name}`;
+            document.getElementById('detailTitle').textContent = feat.title;
+            document.getElementById('detailDesc').textContent = feat.desc;
+
+            // Update preview di mockup ponsel
+            const phonePreview = document.getElementById('phoneFeaturePreview');
+            if (phonePreview) phonePreview.textContent = `Aktif: ${feat.name}`;
+
+            document.querySelectorAll('.phone-icon-circle').forEach(el => {
+                el.classList.remove('ring-4', 'ring-dipati-purple');
+            });
+            const activeCircle = document.getElementById(`phone-icon-${featureId}`);
+            if (activeCircle) activeCircle.classList.add('ring-4', 'ring-dipati-purple');
+
+            renderFeatureCards();
+        }
+
+        // Toggle Jenis Kelamin BMR
+        function setGender(gender) {
+            selectedGender = gender;
+            const btnP = document.getElementById('btnPerempuan');
+            const btnL = document.getElementById('btnLaki');
+            const subP = document.getElementById('subPerempuan');
+            const subL = document.getElementById('subLaki');
+
+            if (gender === 'female') {
+                btnP.className = 'h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-dipati-purple text-white ring-4 ring-dipati-purple/25';
+                subP.textContent = 'Terpilih';
+                btnL.className = 'h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-[#C6DDD0] text-slate-700 hover:bg-[#B7D4C4]';
+                subL.textContent = 'Klik untuk pilih';
+            } else {
+                btnL.className = 'h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-dipati-purple text-white ring-4 ring-dipati-purple/25';
+                subL.textContent = 'Terpilih';
+                btnP.className = 'h-24 rounded-2xl font-display font-extrabold text-base sm:text-lg tracking-wide transition-all flex flex-col items-center justify-center gap-1 shadow-sm bg-[#C6DDD0] text-slate-700 hover:bg-[#B7D4C4]';
+                subP.textContent = 'Klik untuk pilih';
+            }
+        }
+
+        // Hitung BMR & TDEE (Rumus Mifflin-St Jeor)
+        function hitungBMR() {
+            const usia = parseFloat(document.getElementById('inputUsia').value);
+            const berat = parseFloat(document.getElementById('inputBerat').value);
+            const tinggi = parseFloat(document.getElementById('inputTinggi').value);
+            const aktivitas = parseFloat(document.getElementById('selectAktivitas').value) || 1.375;
+
+            if (!usia || !berat || !tinggi || usia <= 0 || berat <= 0 || tinggi <= 0) {
+                showToast('Mohon isi usia, berat badan, dan tinggi badan dengan benar.');
+                return;
+            }
+
+            let bmr = (10 * berat) + (6.25 * tinggi) - (5 * usia);
+            bmr += (selectedGender === 'male') ? 5 : -161;
+            const bmrRounded = Math.max(600, Math.round(bmr));
+            const tdeeRounded = Math.round(bmrRounded * aktivitas);
+
+            document.getElementById('bmrValue').textContent = bmrRounded.toLocaleString('id-ID');
+            document.getElementById('tdeeValue').textContent = tdeeRounded.toLocaleString('id-ID');
+            document.getElementById('bmrAdvice').textContent =
+                `Tubuh Anda membutuhkan minimal ${bmrRounded.toLocaleString('id-ID')} kkal/hari saat istirahat, dan sekitar ${tdeeRounded.toLocaleString('id-ID')} kkal/hari sesuai tingkat aktivitas Anda. Terapkan pola makan seimbang Isi Piringku di aplikasi Dipati.`;
+
+            const card = document.getElementById('bmrResultCard');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Pengaturan Link Redirect PWA
+        function updatePwaDestination(newUrl) {
+            const clean = (newUrl || '').trim() || 'https://sites.google.com/student.unud.ac.id/dipatipwa-aplikasikesehatannut/full-page-embed';
+            document.getElementById('mainPwaRedirectBtn').href = clean;
+            document.getElementById('detailPwaLink').href = clean;
+            showToast('Tautan redirect PWA diperbarui!');
+        }
+
+        function copyPwaLink() {
+            const input = document.getElementById('pwaUrlCustomInput');
+            if (!input) return;
+            input.select();
+            document.execCommand('copy');
+            showToast('Tautan PWA berhasil disalin ke papan klip!');
+        }
+
+        // Menu Mobile & Modal Auth
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function submitAuth(isGuest) {
+            const nameInput = document.getElementById('authNameInput').value.trim();
+            const label = isGuest ? 'Mode Tamu' : (nameInput || 'Pengguna Dipati');
+            const badge = document.getElementById('userStatusBadge');
+            document.getElementById('userStatusText').textContent = label;
+            badge.classList.remove('hidden');
+            badge.classList.add('inline-flex');
+            closeAuthModal();
+            showToast(`Selamat datang, ${label}!`);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeatureCards();
+        });
+    </script>
+</body>
+</html>
